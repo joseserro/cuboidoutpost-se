@@ -12,8 +12,8 @@ ServerEvents.recipes(e => {
     e.recipes.createsifterSifting([
         Item.of('exnihilosequentia:silver_pieces').withChance(0.25),
         Item.of('exnihilosequentia:aluminum_pieces').withChance(0.25),
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.175),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.175),
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.07),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.07),
         Item.of('minecraft:diamond').withChance(0.075),        
     ], ['exnihilosequentia:crushed_diorite', 'createsifter:zinc_mesh'])
 
@@ -21,10 +21,10 @@ ServerEvents.recipes(e => {
     e.recipes.createsifterSifting([
         Item.of('exnihilosequentia:silver_pieces').withChance(0.25),
         Item.of('exnihilosequentia:aluminum_pieces').withChance(0.25),
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.175),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.175),        
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.225),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.225),
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.07),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.07),        
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.08),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.08),
         Item.of('minecraft:diamond').withChance(0.1), 
     ], ['exnihilosequentia:crushed_diorite', 'createsifter:brass_mesh'])
 
@@ -32,10 +32,10 @@ ServerEvents.recipes(e => {
     e.recipes.createsifterSifting([
         Item.of('exnihilosequentia:silver_pieces').withChance(0.25),
         Item.of('exnihilosequentia:aluminum_pieces').withChance(0.25),
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.175),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.175),        
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.225),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.225),
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.07),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.07),        
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.08),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.08),
         Item.of('minecraft:diamond').withChance(0.125), 
     ], ['exnihilosequentia:crushed_diorite', 'createsifter:custom_mesh'])
 
@@ -43,10 +43,10 @@ ServerEvents.recipes(e => {
     e.recipes.createsifterSifting([
         Item.of('exnihilosequentia:silver_pieces').withChance(0.25),
         Item.of('exnihilosequentia:aluminum_pieces').withChance(0.25),
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.175),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.175),        
-        Item.of('exnihilosequentia:silver_pieces').withChance(0.225),
-        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.225),
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.07),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.07),        
+        Item.of('exnihilosequentia:silver_pieces').withChance(0.08),
+        Item.of('exnihilosequentia:aluminum_pieces').withChance(0.08),
         Item.of('minecraft:diamond').withChance(0.15), 
     ], ['exnihilosequentia:crushed_diorite', 'createsifter:advanced_brass_mesh'])
 

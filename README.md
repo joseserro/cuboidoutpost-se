@@ -8,7 +8,7 @@ You're stranded on a barren planet and have to rebuild civilisation from a tiny 
 
 ## What's different from Luxury Edition 1.20.1 (0.5.5)
 
-- **Sieving follows the quest line.** SIEVE_SUMMARY Details: [docs/balance/sieve-progression.md](docs/balance/sieve-progression.md).
+- **Sieving follows the quest line.** The Emerald Mesh (Ex Nihilo) and Custom Mesh (Create Sifting) now need 2 osmium ingots from the intended Induction Smelter route, so you can no longer sieve your way from your first iron to osmium and Mekanism. Uranium moved up to the same tier, upper-mesh rates are lower and match between Ex Nihilo and Create Sifting, and the Molecular Recycler no longer returns osmium. Early-game sieving is unchanged. Details: [docs/balance/sieve-progression.md](docs/balance/sieve-progression.md).
 - **Multiplayer works.** The pack uses cuboidmod 0.3.3 (by Leialoha), which fixes the multiplayer failures. The quantum singularities that crashed the game or couldn't be crafted are fixed, with recipes and quests updated to match.
 - **Mekanism 10.4.16** (Mekanism, Generators and Tools), the newest release for Minecraft 1.20.1. Newer Mekanism versions (10.5 and later) only exist for Minecraft 1.20.4+ on NeoForge.
 - **Spice of Life:** 1 extra heart per milestone, up to 20 extra hearts, with more new foods needed for each heart as you go (4, then 6, 8 and 12 foods per heart).

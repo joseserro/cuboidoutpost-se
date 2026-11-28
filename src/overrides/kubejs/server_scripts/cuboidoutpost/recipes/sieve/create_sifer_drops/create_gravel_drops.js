@@ -27,7 +27,6 @@ ServerEvents.recipes(e => {
         Item.of('thermal:apatite').withChance(0.05),
         Item.of('thermal:sulfur').withChance(0.10),
         Item.of('minecraft:diamond').withChance(0.025),
-        Item.of('exnihilosequentia:uranium_pieces').withChance(0.125),        
         Item.of('mekanism:fluorite_gem').withChance(0.025),        
         Item.of('exnihilosequentia:lead_pieces').withChance(0.175),        
     ], ['minecraft:gravel', 'createsifter:zinc_mesh'])
@@ -43,9 +42,8 @@ ServerEvents.recipes(e => {
         Item.of('thermal:apatite').withChance(0.05),
         Item.of('thermal:sulfur').withChance(0.10),
         Item.of('minecraft:diamond').withChance(0.025),
-        Item.of('exnihilosequentia:uranium_pieces').withChance(0.125),        
         Item.of('mekanism:fluorite_gem').withChance(0.025),        
-        Item.of('exnihilosequentia:lead_pieces').withChance(0.225),  
+        Item.of('exnihilosequentia:lead_pieces').withChance(0.25),  
         Item.of('minecraft:emerald').withChance(0.05),        
         Item.of('exnihilosequentia:iron_pieces').withChance(0.25),
     ], ['minecraft:gravel', 'createsifter:brass_mesh'])
@@ -61,13 +59,13 @@ ServerEvents.recipes(e => {
         Item.of('thermal:apatite').withChance(0.05),
         Item.of('thermal:sulfur').withChance(0.10),
         Item.of('minecraft:diamond').withChance(0.025),
-        Item.of('exnihilosequentia:uranium_pieces').withChance(0.125),        
         Item.of('mekanism:fluorite_gem').withChance(0.025),        
-        Item.of('exnihilosequentia:lead_pieces').withChance(0.225),  
+        Item.of('exnihilosequentia:lead_pieces').withChance(0.25),  
         Item.of('minecraft:emerald').withChance(0.05),        
         Item.of('exnihilosequentia:iron_pieces').withChance(0.25), 
         Item.of('powah:uraninite_raw').withChance(0.025),        
-        Item.of('exnihilomekanism:osmium_pieces').withChance(0.1),         
+        Item.of('exnihilomekanism:osmium_pieces').withChance(0.05),
+        Item.of('exnihilosequentia:uranium_pieces').withChance(0.08),
     ], ['minecraft:gravel', 'createsifter:custom_mesh'])
 
     // netherite mesh drops
@@ -81,13 +79,13 @@ ServerEvents.recipes(e => {
         Item.of('thermal:apatite').withChance(0.05),
         Item.of('thermal:sulfur').withChance(0.10),
         Item.of('minecraft:diamond').withChance(0.025),
-        Item.of('exnihilosequentia:uranium_pieces').withChance(0.125),        
         Item.of('mekanism:fluorite_gem').withChance(0.025),        
-        Item.of('exnihilosequentia:lead_pieces').withChance(0.225),  
+        Item.of('exnihilosequentia:lead_pieces').withChance(0.25),  
         Item.of('minecraft:emerald').withChance(0.05),        
         Item.of('exnihilosequentia:iron_pieces').withChance(0.25), 
         Item.of('powah:uraninite_raw').withChance(0.025),        
-        Item.of('exnihilomekanism:osmium_pieces').withChance(0.1), 
+        Item.of('exnihilomekanism:osmium_pieces').withChance(0.08),
+        Item.of('exnihilosequentia:uranium_pieces').withChance(0.12),
         Item.of('exnihilosequentia:gold_pieces').withChance(0.15),        
         Item.of('exnihilosequentia:platinum_pieces').withChance(0.15), 
     ], ['minecraft:gravel', 'createsifter:advanced_brass_mesh'])

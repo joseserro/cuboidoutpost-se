@@ -1021,7 +1021,7 @@
 			y: 5.0d
 		}
 		{
-			dependencies: ["62714B005AA7C33E"]
+			dependencies: ["0B70DF277F4F1902"]
 			disable_toast: true
 			id: "6737BDC6700D2137"
 			tasks: [{
@@ -1029,8 +1029,8 @@
 				item: "exnihilosequentia:uranium_pieces"
 				type: "item"
 			}]
-			x: 15.5d
-			y: 4.0d
+			x: 1.0d
+			y: 30.5d
 		}
 		{
 			dependencies: ["486C2583DBFF95C8"]

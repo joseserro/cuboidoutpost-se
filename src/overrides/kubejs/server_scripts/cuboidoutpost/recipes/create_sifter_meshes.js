@@ -47,16 +47,36 @@ event.shaped(
   }
 )
 
+// Emerald tier (Create custom mesh / Ex Nihilo emerald mesh) needs osmium, so its
+// drops (osmium, uranium, uraninite, fluix) come after the intended osmium route
+// (Induction Smelter, "Osmium Osmosis" in Getting Immersed). Both recipes must match,
+// because the two meshes convert into each other (recipes.js).
 event.shaped(
-  Item.of('createsifter:custom_mesh'), 
+  Item.of('createsifter:custom_mesh'),
   [
-    'A A',
+    'AOA',
     'ABA',
-    'A A'
+    'AOA'
   ],
   {
     A: 'minecraft:emerald',
+    O: '#forge:ingots/osmium',
     B: 'createsifter:brass_mesh'
+  }
+)
+
+event.remove({ id: 'exnihilosequentia:ens_emerald_mesh' })
+event.shaped(
+  Item.of('exnihilosequentia:emerald_mesh'),
+  [
+    'AOA',
+    'ABA',
+    'AOA'
+  ],
+  {
+    A: '#forge:gems/emerald',
+    O: '#forge:ingots/osmium',
+    B: 'exnihilosequentia:diamond_mesh'
   }
 )
 
