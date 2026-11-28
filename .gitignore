@@ -9,7 +9,7 @@ ESM
 backups
 src/overrides/config/jei/world
 crash-reports
-defaultconfigs
+/defaultconfigs
 dumps
 fancymenu_data
 local
@@ -34,3 +34,10 @@ src/overrides/mods/*.jar
 src/**/Cuboid*.zip
 src/server files/*.zip
 src/server files/dist
+
+# Splendor Edition build tooling
+/.cache/
+/dist/
+/run/
+node_modules/
+/.fetch.log

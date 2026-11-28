@@ -1,0 +1,27 @@
+{
+  "clientOnly": [
+    {
+      "projectID": 546670,
+      "name": "Essential Mod"
+    }
+  ],
+  "_bundledHelp": "Mods whose authors disabled CurseForge third-party distribution (the CurseForge app reports them as 'blocked') but whose licence allows redistribution. The client zip ships their jars in overrides/mods with the licence file, and leaves them out of the zip's manifest.json. Only add a mod here after checking its licence.",
+  "bundled": [
+    {
+      "projectID": 391382,
+      "name": "More Overlays Updated",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2016 feldim2425",
+      "source": "https://github.com/r8420/MoreOverlays-updated/tree/master-1.20.1-forge",
+      "licenseFile": "third-party-licenses/MoreOverlays-LICENSE.txt"
+    },
+    {
+      "projectID": 310494,
+      "name": "Masonry",
+      "license": "LGPL-2.1",
+      "copyright": "Team Metallurgy (Shadowclaimer, Vequinox)",
+      "source": "https://github.com/TeamMetallurgy/Masonry/tree/1.20.1",
+      "licenseFile": "third-party-licenses/Masonry-LICENSE.txt"
+    }
+  ]
+}
