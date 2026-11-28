@@ -11,6 +11,7 @@ You're stranded on a barren planet and have to rebuild civilisation from a tiny 
 - **Sieving follows the quest line.** The Emerald Mesh (Ex Nihilo) and Custom Mesh (Create Sifting) now need 2 osmium ingots from the intended Induction Smelter route, so you can no longer sieve your way from your first iron to osmium and Mekanism. Uranium moved up to the same tier, upper-mesh rates are lower and match between Ex Nihilo and Create Sifting, and the Molecular Recycler no longer returns osmium. Early-game sieving is unchanged. Details: [docs/balance/sieve-progression.md](docs/balance/sieve-progression.md).
 - **Multiplayer works.** The pack uses cuboidmod 0.3.3 (by Leialoha), which fixes the multiplayer failures. The quantum singularities that crashed the game or couldn't be crafted are fixed, with recipes and quests updated to match.
 - **Mekanism 10.4.16** (Mekanism, Generators and Tools), the newest release for Minecraft 1.20.1. Newer Mekanism versions (10.5 and later) only exist for Minecraft 1.20.4+ on NeoForge.
+- **Vector jetpack mode**, backported from newer Mekanism by the pack's own mod, [Mekanism Vector Flight](mods-src/mekvectorflight/README.md). The Jetpack, Armored Jetpack and MekaSuit Jetpack Unit get a fourth mode that thrusts where you look: look down to fly forward, sneak to go straight up.
 - **Spice of Life:** 1 extra heart per milestone, up to 20 extra hearts, with more new foods needed for each heart as you go (4, then 6, 8 and 12 foods per heart).
 - **Essential** is included, together with **Essentialized** (ported to Forge 1.20.1 for this pack), which removes Essential's shop, purchases, cosmetics and emotes. Both are client-side only.
 - **Installs cleanly:**
@@ -61,8 +62,8 @@ npm run build    # validate, then write dist/CuboidOutpostSE-<version>.zip and -
 | `src/manifest.json` | CurseForge mod list (project and file IDs) |
 | `src/overrides/` | Configs, KubeJS scripts and quests (`config/ftbquests`) |
 | `src/server files/` | Server setup guide and icon |
-| `mods-src/` | Mods that aren't on CurseForge, built from source and shipped in `overrides/mods`. Currently only [`essentialized`](mods-src/essentialized/README.md). |
-| `tools/` | The build, fetch, add-mod and test-server scripts |
+| `mods-src/` | Mods that aren't on CurseForge, built from source and shipped in `overrides/mods`. [`essentialized`](mods-src/essentialized/README.md) (client-only) and [`mekvectorflight`](mods-src/mekvectorflight/README.md). |
+| `tools/` | The build, fetch, add-mod and test-server scripts, and `srg-names.mjs`, which looks up the runtime (SRG) names of Minecraft methods for code in `mods-src/` |
 | `tools/pack.json` | Pack settings outside the CurseForge manifest. `clientOnly` mods are left out of the server pack. `bundled` mods are ones CurseForge won't distribute ("blocked mods") but whose licence allows bundling; the build ships them in `overrides/mods`, together with their licence from `third-party-licenses/`. Check a mod's licence before adding it here. |
 | `third-party-licenses/` | Licence texts for the bundled third-party mods |
 | `docs/` | Balance notes |
@@ -71,6 +72,7 @@ npm run build    # validate, then write dist/CuboidOutpostSE-<version>.zip and -
 ### Testing tips
 
 - Scripts in `tools/test-scripts/` are added to the test server only and never ship. `zz_test_recipe_probe.js` logs the live recipes that match its pattern to `run/server-1.20.1/logs/kubejs/server.log`.
+- `zz_test_vector_probe.js` checks the Vector jetpack mode (mode list, cycling and thrust on a fake player) and logs `[vector]` lines.
 - `/kubejs export` lists recipes as they were *before* KubeJS scripts changed them. Use the recipe probe to see the final result.
 - Mekanism 10.4.16 logs a few "Incomplete recipe detected ... Empty tag" errors right after the server starts. They're a false positive: the tags are filled, and which recipes it names changes from run to run.
 
@@ -79,6 +81,7 @@ npm run build    # validate, then write dist/CuboidOutpostSE-<version>.zip and -
 - **Cuboid Outpost and Cuboid Outpost (Luxury Edition)**, including the quests, storyline and pack design, are by **CuboidDroid** and licensed under the [GNU GPL v3](LICENSE). This fork is GPL v3 too. You can support the original author on [Patreon](https://www.patreon.com/cuboiddroid).
 - The **1.20.1 version** of Luxury Edition was published on CurseForge by CuboidDroid and **misterwiggly**. **cuboidmod** for 1.20.1 is maintained by **Leialoha**.
 - This branch builds on [**nathanrsfba**'s multiplayer fork](https://github.com/nathanrsfba/cuboidoutpost-le), which includes singularity and recipe fixes by **Yoshi72** (collected by **BigFatWizard**).
+- **Mekanism Vector Flight** adapts the Vector jetpack mode and its icon from [Mekanism](https://github.com/mekanism/Mekanism) by Aidan C. Brady and contributors ([MIT](mods-src/mekvectorflight/LICENSE)).
 - **Essentialized** is by the Essentialized contributors ([MIT](mods-src/essentialized/LICENSE)). The Forge 1.20.1 port is in `mods-src/essentialized`.
 - Every included mod belongs to its own author; see [src/modlist.html](src/modlist.html).
 
