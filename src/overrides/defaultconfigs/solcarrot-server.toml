@@ -1,0 +1,28 @@
+
+[milestones]
+	#Number of hearts you gain for reaching a new milestone.
+	#Range: 0 ~ 1000
+	heartsPerMilestone = 1
+	#A list of numbers of unique foods you need to eat to unlock each milestone, in ascending order. Naturally, adding more milestones lets you earn more hearts.
+	#Splendor Edition: 20 milestones x 1 heart = up to 20 extra hearts (40 total).
+	#Foods per heart rise each tier of five hearts: 4, then 6, then 8, then 12 (150 unique foods for the full 20).
+	milestones = [4, 8, 12, 16, 20, 26, 32, 38, 44, 50, 58, 66, 74, 82, 90, 102, 114, 126, 138, 150]
+	#Number of hearts you start out with.
+	#Range: 0 ~ 1000
+	baseHearts = 10
+
+[filtering]
+	#The minimum hunger value foods need to provide in order to count for milestones, in half drumsticks.
+	#Range: 0 ~ 1000
+	minimumFoodValue = 1
+	#Foods in this list won't affect the player's health nor show up in the food book.
+	blacklist = []
+	#When this list contains anything, the blacklist is ignored and instead only foods from here count.
+	whitelist = []
+
+[miscellaneous]
+	#If true, eating foods outside of survival mode (e.g. creative/adventure) is not tracked and thus does not contribute towards progression.
+	limitProgressionToSurvival = false
+	#Whether or not to reset the food list on death, effectively losing all bonus hearts.
+	resetOnDeath = false
+

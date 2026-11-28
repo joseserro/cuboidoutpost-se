@@ -10,9 +10,9 @@
   },
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
-  "name": "Cuboid Outpost 1.20.1",
-  "version": "0.5.5.1",
-  "author": "",
+  "name": "Cuboid Outpost SE",
+  "version": "3.0.0",
+  "author": "CuboidDroid",
   "files": [
     {
       "projectID": 222880,
@@ -101,7 +101,7 @@
     },
     {
       "projectID": 268566,
-      "fileID": 5395224,
+      "fileID": 6552914,
       "required": true
     },
     {
@@ -217,11 +217,6 @@
     {
       "projectID": 838378,
       "fileID": 4920550,
-      "required": true
-    },
-    {
-      "projectID": 245480,
-      "fileID": 4762563,
       "required": true
     },
     {
@@ -456,7 +451,7 @@
     },
     {
       "projectID": 268567,
-      "fileID": 5395225,
+      "fileID": 6552915,
       "required": true
     },
     {
@@ -490,13 +485,8 @@
       "required": true
     },
     {
-      "projectID": 243707,
-      "fileID": 5065135,
-      "required": true
-    },
-    {
       "projectID": 580129,
-      "fileID": 4799757,
+      "fileID": 6004490,
       "required": true
     },
     {
@@ -706,7 +696,7 @@
     },
     {
       "projectID": 268560,
-      "fileID": 5395221,
+      "fileID": 6552911,
       "required": true
     },
     {
@@ -851,7 +841,7 @@
     },
     {
       "projectID": 633823,
-      "fileID": 5273070,
+      "fileID": 6471161,
       "required": true
     },
     {
@@ -877,6 +867,16 @@
     {
       "projectID": 661517,
       "fileID": 4761874,
+      "required": true
+    },
+    {
+      "projectID": 316582,
+      "fileID": 7018272,
+      "required": true
+    },
+    {
+      "projectID": 546670,
+      "fileID": 9408319,
       "required": true
     }
   ],
