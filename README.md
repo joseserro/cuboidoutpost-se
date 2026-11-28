@@ -4,7 +4,7 @@ A Minecraft **1.20.1 / Forge 47.2.20** modpack, forked from [Cuboid Outpost (Lux
 
 You're stranded on a barren planet and have to rebuild civilisation from a tiny outpost, guided by a long quest line. Splendor Edition keeps the original quests, storyline and mod list. It reworks the progression balance so the quest line can't be skipped, and it fixes pack bugs.
 
-> **Branches:** this is the `1.20.1` branch (Splendor Edition 3.x). The 1.16.5 version (Splendor Edition 2.x) is on [`main`](https://github.com/joseserro/cuboidoutpost-se/tree/main).
+> **Versions:** this is Splendor Edition 3.x for Minecraft 1.20.1. The old 1.16.5 version (Splendor Edition 2.x) is kept on the [`1.16.5`](https://github.com/joseserro/cuboidoutpost-se/tree/1.16.5) branch and is no longer developed.
 
 ## What's different from Luxury Edition 1.20.1 (0.5.5)
 

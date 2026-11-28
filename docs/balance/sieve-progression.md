@@ -1,6 +1,6 @@
 # Sieve progression rebalance (1.20.1)
 
-Players reported that sieving was too strong and let them skip quest branches. The clearest case was getting osmium far too early. This document covers the 1.20.1 pack (branch `1.20.1`). It maps where the quests mean you to get each sieve resource, lists the shortcuts sieving opened, and describes what was changed and what still needs testing in-game.
+Players reported that sieving was too strong and let them skip quest branches. The clearest case was getting osmium far too early. This document covers the 1.20.1 pack (Splendor Edition 3.x). It maps where the quests mean you to get each sieve resource, lists the shortcuts sieving opened, and describes what was changed and what still needs testing in-game.
 
 The 1.16.5 pack had the same problem and got a similar fix (see `docs/balance/sieve-progression.md` on `main`). The 1.20.1 pack is built differently, so the numbers here were worked out again from this pack's own scripts and quests.
 
