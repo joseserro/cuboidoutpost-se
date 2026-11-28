@@ -1,7 +1,11 @@
 // Build the pack's own mods from mods-src/<name>/ into .cache/local-mods/.
 //
 // Each mods-src/<name>/ holds:
-//   mod.json               { id, name, version, jarName, clientOnly, manifest: { <MANIFEST.MF attributes> } }
+//   mod.json               { id, name, version, jarName, clientOnly, manifest: { <MANIFEST.MF attributes> },
+//                            compileWith: { minecraft: true, curseforge: [<fileID>...] } }
+//                          compileWith is optional: "minecraft" adds the SRG-named Minecraft server jar
+//                          (from the local Forge install; Minecraft members must then be called by SRG
+//                          name, see tools/srg-names.mjs), "curseforge" adds manifest mod jars from .cache/mods.
 //   src/main/java/**       Java sources, compiled with `javac --release <8 or 17> -proc:none` for the
 //                          pack's Minecraft version; no annotation processing, so mixins must use
 //                          remap = false (or name SRG members themselves)
@@ -14,7 +18,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { ZipWriter } from './zip.mjs'
-import { CACHE_DIR, ROOT, RUN_DIR, loadManifest } from './paths.mjs'
+import { CACHE_DIR, ROOT, loadManifest } from './paths.mjs'
+import { cachedJar } from './curseforge.mjs'
+import { minecraftSrgJar, serverDir } from './forge-server.mjs'
 
 const MODS_SRC = path.join(ROOT, 'mods-src')
 const OUT_DIR = path.join(CACHE_DIR, 'local-mods')
@@ -24,7 +30,7 @@ const manifest = loadManifest()
 const MC = manifest.minecraft.version
 const FORGE = manifest.minecraft.modLoaders.find(l => l.primary).id.replace(/^forge-/, '')
 const JAVA_RELEASE = MC === '1.16.5' ? '8' : '17'
-const SERVER_LIBS = path.join(RUN_DIR, `server-${MC}`, 'libraries')
+const SERVER_LIBS = path.join(serverDir(), 'libraries')
 
 // Compile-time libraries, at the versions Forge ships with.
 const FORGE_MAVEN = 'https://maven.minecraftforge.net/'
@@ -89,11 +95,20 @@ export async function buildLocalMods({ log = console.log } = {}) {
     fs.rmSync(classes, { recursive: true, force: true })
     fs.mkdirSync(classes, { recursive: true })
 
+    const extra = []
+    if (meta.compileWith?.minecraft) extra.push(await minecraftSrgJar())
+    for (const fileID of meta.compileWith?.curseforge ?? []) {
+      const jar = cachedJar(fileID)
+      if (!jar) throw new Error(`${name} compiles against CurseForge file ${fileID}, which isn't downloaded; run npm run fetch`)
+      extra.push(jar)
+    }
+    const cp = [classpath, ...extra].join(path.delimiter)
+
     const sources = walk(path.join(dir, 'src', 'main', 'java')).filter(f => f.endsWith('.java'))
     const argFile = path.join(classes, '..', `${name}.sources.txt`)
     fs.writeFileSync(argFile, sources.map(s => `"${s.replace(/\\/g, '/')}"`).join('\n'))
     try {
-      execFileSync(javac, ['--release', JAVA_RELEASE, '-proc:none', '-encoding', 'UTF-8', '-nowarn', '-Xlint:-options', '-cp', classpath, '-d', classes, `@${argFile}`], { stdio: 'pipe' })
+      execFileSync(javac, ['--release', JAVA_RELEASE, '-proc:none', '-encoding', 'UTF-8', '-nowarn', '-Xlint:-options', '-cp', cp, '-d', classes, `@${argFile}`], { stdio: 'pipe' })
     } catch (e) {
       throw new Error(`javac failed for ${name}:\n${e.stderr || e.message}`)
     }

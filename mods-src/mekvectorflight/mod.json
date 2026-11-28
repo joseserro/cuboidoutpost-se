@@ -1,0 +1,16 @@
+{
+  "id": "mekvectorflight",
+  "name": "Mekanism Vector Flight",
+  "version": "1.0.0+mc1.20.1",
+  "jarName": "mekvectorflight-1.20.1-1.0.0.jar",
+  "clientOnly": false,
+  "compileWith": {
+    "minecraft": true,
+    "curseforge": [6552911]
+  },
+  "manifest": {
+    "MixinConfigs": "mekvectorflight.mixins.json",
+    "Implementation-Title": "Mekanism Vector Flight",
+    "Implementation-Version": "1.0.0+mc1.20.1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cuboidoutpostse.mekvectorflight.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CommonPlayerTickHandlerMixin",
+    "JetpackModeInvoker",
+    "JetpackModeMixin"
+  ],
+  "client": [
+    "ClientTickHandlerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

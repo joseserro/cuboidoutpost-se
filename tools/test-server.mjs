@@ -15,8 +15,9 @@
 // mods listed in tools/pack.json are left out, exactly as in the server zip.
 import fs from 'node:fs'
 import path from 'node:path'
-import { spawn, execFileSync } from 'node:child_process'
-import { CACHE_DIR, ROOT, OVERRIDES, RUN_DIR, SERVER_FILES, loadManifest, loadPackMeta } from './lib/paths.mjs'
+import { spawn } from 'node:child_process'
+import { ROOT, OVERRIDES, SERVER_FILES, loadManifest, loadPackMeta } from './lib/paths.mjs'
+import { ensureForge, ensureJava, mcMinorVersion as mcMinor, serverDir } from './lib/forge-server.mjs'
 import { cachedJar } from './lib/curseforge.mjs'
 import { buildLocalMods } from './lib/local-mods.mjs'
 
@@ -25,74 +26,7 @@ const flag = f => argv.includes(f)
 const cmds = argv.flatMap((a, i) => (a === '--cmd' ? [argv[i + 1]] : []))
 
 const manifest = loadManifest()
-const mc = manifest.minecraft.version
-const forgeVersion = manifest.minecraft.modLoaders.find(l => l.primary).id.replace(/^forge-/, '')
-const forgeFull = `${mc}-${forgeVersion}`
-const SERVER = path.join(RUN_DIR, `server-${mc}`)
-const [, mcMinor, mcPatch = 0] = mc.split('.').map(Number)
-const javaVersion = mcMinor <= 16 ? 8 : mcMinor < 20 || (mcMinor === 20 && mcPatch < 5) ? 17 : 21
-// Forge 1.17+ installs a library-based launcher (run.bat / run.sh) instead of a runnable jar.
-const modernForge = mcMinor >= 17
-const isWin = process.platform === 'win32'
-
-// ------------------------------------------------------------------ java
-async function ensureJava() {
-  const home = path.join(CACHE_DIR, `jre${javaVersion}`)
-  const find = () => {
-    if (!fs.existsSync(home)) return null
-    for (const d of fs.readdirSync(home)) {
-      const exe = path.join(home, d, 'bin', isWin ? 'java.exe' : 'java')
-      if (fs.existsSync(exe)) return exe
-    }
-    return null
-  }
-  if (find()) return find()
-  const os = isWin ? 'windows' : process.platform === 'darwin' ? 'mac' : 'linux'
-  const url = `https://api.adoptium.net/v3/binary/latest/${javaVersion}/ga/${os}/x64/jre/hotspot/normal/eclipse`
-  console.log(`Downloading Java ${javaVersion} JRE (${os})...`)
-  const res = await fetch(url, { redirect: 'follow' })
-  if (!res.ok) throw new Error(`JRE download failed: HTTP ${res.status}`)
-  fs.mkdirSync(home, { recursive: true })
-  const archive = path.join(home, isWin ? 'jre.zip' : 'jre.tar.gz')
-  fs.writeFileSync(archive, Buffer.from(await res.arrayBuffer()))
-  if (isWin) {
-    execFileSync('powershell.exe', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${archive}' -DestinationPath '${home}' -Force`], { stdio: 'inherit' })
-  } else {
-    execFileSync('tar', ['-xzf', archive, '-C', home], { stdio: 'inherit' })
-  }
-  fs.rmSync(archive)
-  const exe = find()
-  if (!exe) throw new Error('JRE extracted but java executable not found')
-  return exe
-}
-
-// ------------------------------------------------------------------ forge
-/** The java arguments that start the installed Forge server, or null if it isn't installed. */
-function forgeLaunchArgs() {
-  if (!modernForge) {
-    const jar = path.join(SERVER, `forge-${forgeFull}.jar`)
-    return fs.existsSync(jar) ? ['-jar', path.basename(jar)] : null
-  }
-  const argsFile = path.join('libraries', 'net', 'minecraftforge', 'forge', forgeFull, isWin ? 'win_args.txt' : 'unix_args.txt')
-  return fs.existsSync(path.join(SERVER, argsFile)) ? [`@${argsFile}`] : null
-}
-
-async function ensureForge(java) {
-  if (forgeLaunchArgs()) return forgeLaunchArgs()
-  fs.mkdirSync(SERVER, { recursive: true })
-  const installer = path.join(CACHE_DIR, `forge-${forgeFull}-installer.jar`)
-  if (!fs.existsSync(installer)) {
-    console.log(`Downloading Forge ${forgeFull} installer...`)
-    const res = await fetch(`https://maven.minecraftforge.net/net/minecraftforge/forge/${forgeFull}/forge-${forgeFull}-installer.jar`)
-    if (!res.ok) throw new Error(`Forge installer download failed: HTTP ${res.status}`)
-    fs.writeFileSync(installer, Buffer.from(await res.arrayBuffer()))
-  }
-  console.log('Installing Forge server...')
-  execFileSync(java, ['-jar', installer, '--installServer', SERVER], { stdio: 'inherit', cwd: SERVER })
-  const args = forgeLaunchArgs()
-  if (!args) throw new Error(`Forge install in ${SERVER} did not produce a launcher`)
-  return args
-}
+const SERVER = serverDir()
 
 // ------------------------------------------------------------------ pack sync
 function copyDir(src, dst) {
