@@ -1,44 +1,92 @@
-# About this fork
+# Cuboid Outpost: Splendor Edition (Minecraft 1.20.1)
 
-This fork was created mainly to address the lack of multiplayer support in Cuboid Outpost for 1.20.1. This is mainly built on the work of several other people.
+A Minecraft **1.20.1 / Forge 47.2.20** modpack, forked from [Cuboid Outpost (Luxury Edition)](https://www.curseforge.com/minecraft/modpacks/cuboid-outpost-le) by [CuboidDroid](https://github.com/CuboidDroid).
 
-This uses version 0.3.3 of the Cuboid Support Mod by Leialoha. This version fixes the bugs causing multiplayer to fail, but unfortunately also revamped the singularity code, which introduced additional bugs.
+You're stranded on a barren planet and have to rebuild civilisation from a tiny outpost, guided by a long quest line. Splendor Edition keeps the original quests, storyline and mod list. It reworks the progression balance so the quest line can't be skipped, and it fixes pack bugs.
 
-Firstly, many of the built-in singularities have broken recipes; they were uncraftable. I've worked around this by editing the configuration files to manually specify recipes that work.
+> **Branches:** this is the `1.20.1` branch (Splendor Edition 3.x). The 1.16.5 version (Splendor Edition 2.x) is on [`main`](https://github.com/joseserro/cuboidoutpost-se/tree/main).
 
-Secondly, singularities that were previously added using KubeJS would crash the game. I've fixed this by merging in fixes by Yoshi72 (collected up in the fork by BigFatWizard) which remove the KubeJS-based singularities and recreated them using the new singularity configuration mechanism built into cuboidmod.
+## What's different from Luxury Edition 1.20.1 (0.5.5)
 
-Also, the new singularities have different item IDs, and therefore broke some old recipes and quests; the Yoshi72 fixes have addressed as well.
+- **Sieving follows the quest line.** SIEVE_SUMMARY Details: [docs/balance/sieve-progression.md](docs/balance/sieve-progression.md).
+- **Multiplayer works.** The pack uses cuboidmod 0.3.3 (by Leialoha), which fixes the multiplayer failures. The quantum singularities that crashed the game or couldn't be crafted are fixed, with recipes and quests updated to match.
+- **Mekanism 10.4.16** (Mekanism, Generators and Tools), the newest release for Minecraft 1.20.1. Newer Mekanism versions (10.5 and later) only exist for Minecraft 1.20.4+ on NeoForge.
+- **Spice of Life:** 1 extra heart per milestone, up to 20 extra hearts, with more new foods needed for each heart as you go (4, then 6, 8 and 12 foods per heart).
+- **Essential** is included, together with **Essentialized** (ported to Forge 1.20.1 for this pack), which removes Essential's shop, purchases, cosmetics and emotes. Both are client-side only.
+- **Installs cleanly:**
+  - Three mods' pinned files had been deleted from CurseForge, so the official 0.5.5 can no longer fully install. Quests Additions and Almost Unified are updated, and ValkyrieLib (which nothing used) is removed.
+  - Importing into the CurseForge app no longer reports "blocked mods". Masonry (LGPL-2.1) and More Overlays Updated (MIT) are bundled in the pack with their licences, and Corail Tombstone, which can't be bundled, is replaced by **Corpse**: your items wait in a corpse where you died.
+- **Fixes:** two broken Ex Nihilo recipe files, leftover KubeJS 5 scripts that errored on every start, and leftover 1.16 configs.
 
-The end result should be a version of the pack that will well and truly, finally, run properly in multiplayer.
+Release notes for every version are in [changelogs/](changelogs/).
 
-# Installing
+## Installing
 
-Currently this version is in beta, and not released on CurseForge yet. If you just want to play singleplayer, just use the official release, as it works fine for that.
+1. Get the pack zip, `CuboidOutpostSE-<version>.zip` (version 3.x for Minecraft 1.20.1), from this repository's [Releases](https://github.com/joseserro/cuboidoutpost-se/releases), or build it yourself (see below).
+2. In the CurseForge app, choose **Create Custom Profile → Import** and select the zip. CurseForge downloads all the mods.
+3. Give the game at least 8 GB of RAM.
 
-To install the client:
+**Servers:** use `CuboidOutpostSE-<version>-server.zip` and follow the setup guide in [`src/server files/README.md`](src/server%20files/README.md).
 
-1. Download the release from the [releases](https://github.com/nathanrsfba/cuboidoutpost-le/releases) page
-2. Hit the "Import" button in the CurseForge launcher
-3. Select "Choose .zip file"
-4. Navigate to the file you downloaded
-5. Check the box and select "All Files"
+**Upgrading a world from Luxury Edition 1.20.1:**
+- First empty every Tombstone grave. Tombstone is replaced by Corpse, so its graves and the items in them disappear when you update.
+- Some quantum singularities have new item IDs (the multiplayer fixes changed how they're registered), so singularities you already made in the official 0.5.5 may disappear.
+- The new Spice of Life settings only apply to newly created worlds. For an existing world, copy `defaultconfigs/solcarrot-server.toml` over `<world>/serverconfig/solcarrot-server.toml` while the game or server is stopped.
 
-To install the server:
+## Reporting issues
 
-1. Install Java 21
-2. Download [Forge installer](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) for Minecraft 1.20.1, version 47.2.20 or later
-3. Install the server somewhere. You can do it from the command line with a command similar to:
+Please report problems with Splendor Edition in this repository's [Issues](https://github.com/joseserro/cuboidoutpost-se/issues), not to the original Luxury Edition project, because its authors aren't responsible for the changes made here.
 
-   java -jar forge-1.20.1-47.2.20-installer.jar --installServer .
+## Building the pack
 
-   This will install it to the current directory. Adjust the filename to match the file you downloaded.
-4. From a client install, copy the `config`, `kubejs`, and `mods` folder to the server folder
-5. Start the server with run.bat or run.sh depending on whether you're on Windows or a Unix-like system.
-6. Edit eula.txt as directed and start the server again.
-7. Run the server or upload it to your hosting platform.
+You need **Node.js 22.2+** (no npm packages are required) and a **JDK 17+** (`javac` on `PATH` or `JAVA_HOME`). The JDK compiles the pack's own mods in `mods-src/` for Java 17.
 
-# Cuboid Outpost (Luxury Edition) ModPack
+```sh
+npm run fetch    # download all mods from CurseForge into .cache/ (no API key needed)
+npm run build    # validate, then write dist/CuboidOutpostSE-<version>.zip and -server.zip
+```
+
+| Command | What it does |
+|---|---|
+| `npm run fetch` | Downloads every mod in `src/manifest.json` from CurseForge into `.cache/mods/`. |
+| `npm run check` | Validates JSON, KubeJS script syntax and quest translation keys. |
+| `npm run build` | Validates the pack, regenerates `src/modlist.html`, builds the mods in `mods-src/`, and writes the client zip (CurseForge import) and the server zip (with server-side mods). |
+| `npm run add-mod -- <projectID> [--file <fileID>] [--client-only]` | Adds or updates a CurseForge mod in the manifest. Without `--file` it picks the newest Forge file for the pack's Minecraft version. `--client-only` keeps the mod out of the server pack (recorded in `tools/pack.json`). |
+| `npm run test-server -- [--accept-eula] [--fresh] [--load-client-mods] [--cmd "<command>"]` | Boots the pack on a local headless Forge server in `run/server-1.20.1` (Java 17 and Forge are downloaded automatically) and reports KubeJS errors and crashes. You must accept the [Minecraft EULA](https://aka.ms/MinecraftEULA) once. |
+
+### Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/manifest.json` | CurseForge mod list (project and file IDs) |
+| `src/overrides/` | Configs, KubeJS scripts and quests (`config/ftbquests`) |
+| `src/server files/` | Server setup guide and icon |
+| `mods-src/` | Mods that aren't on CurseForge, built from source and shipped in `overrides/mods`. Currently only [`essentialized`](mods-src/essentialized/README.md). |
+| `tools/` | The build, fetch, add-mod and test-server scripts |
+| `tools/pack.json` | Pack settings outside the CurseForge manifest. `clientOnly` mods are left out of the server pack. `bundled` mods are ones CurseForge won't distribute ("blocked mods") but whose licence allows bundling; the build ships them in `overrides/mods`, together with their licence from `third-party-licenses/`. Check a mod's licence before adding it here. |
+| `third-party-licenses/` | Licence texts for the bundled third-party mods |
+| `docs/` | Balance notes |
+| `changelogs/` | Release notes |
+
+### Testing tips
+
+- Scripts in `tools/test-scripts/` are added to the test server only and never ship. `zz_test_recipe_probe.js` logs the live recipes that match its pattern to `run/server-1.20.1/logs/kubejs/server.log`.
+- `/kubejs export` lists recipes as they were *before* KubeJS scripts changed them. Use the recipe probe to see the final result.
+- Mekanism 10.4.16 logs a few "Incomplete recipe detected ... Empty tag" errors right after the server starts. They're a false positive: the tags are filled, and which recipes it names changes from run to run.
+
+## Credits and license
+
+- **Cuboid Outpost and Cuboid Outpost (Luxury Edition)**, including the quests, storyline and pack design, are by **CuboidDroid** and licensed under the [GNU GPL v3](LICENSE). This fork is GPL v3 too. You can support the original author on [Patreon](https://www.patreon.com/cuboiddroid).
+- The **1.20.1 version** of Luxury Edition was published on CurseForge by CuboidDroid and **misterwiggly**. **cuboidmod** for 1.20.1 is maintained by **Leialoha**.
+- This branch builds on [**nathanrsfba**'s multiplayer fork](https://github.com/nathanrsfba/cuboidoutpost-le), which includes singularity and recipe fixes by **Yoshi72** (collected by **BigFatWizard**).
+- **Essentialized** is by the Essentialized contributors ([MIT](mods-src/essentialized/LICENSE)). The Forge 1.20.1 port is in `mods-src/essentialized`.
+- Every included mod belongs to its own author; see [src/modlist.html](src/modlist.html).
+
+---
+
+## Original Luxury Edition README (by CuboidDroid)
+
+> This is the original project's README, kept for reference. The Discord, Patreon and PayPal links below belong to CuboidDroid and the original Cuboid Outpost project. Report Splendor Edition issues [here](https://github.com/joseserro/cuboidoutpost-se/issues) instead.
 
 [Cuboid Outpost](https://www.curseforge.com/minecraft/modpacks/cuboid-outpost) was my first attempt at creating a ModPack for Minecraft. It's been amazingly well received - way beyond my hopes and expectations. This version of the pack is for players / communities with higher-spec machines to play on. 
 
