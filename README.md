@@ -2,6 +2,8 @@
 
 A Minecraft **1.16.5 / Forge 36.2.26** modpack, forked from [Cuboid Outpost (Luxury Edition)](https://github.com/CuboidDroid/cuboidoutpost-le) by [CuboidDroid](https://github.com/CuboidDroid).
 
+> **This is the old 1.16.5 version (Splendor Edition 2.x), kept for reference and no longer developed.** The current Splendor Edition is 3.x for Minecraft 1.20.1, on the [`main`](https://github.com/joseserro/cuboidoutpost-se/tree/main) branch. It has the same rebalancing plus multiplayer fixes, Mekanism 10.4.16 with the Vector jetpack mode, and more.
+
 You're stranded on a barren planet and have to rebuild civilisation from a tiny outpost, guided by a quest line of more than 1,500 quests. Splendor Edition keeps the original quests, storyline and mod list. It reworks the progression balance so the quest line can't be skipped, and it fixes long-standing pack bugs.
 
 ## What's different from Luxury Edition
